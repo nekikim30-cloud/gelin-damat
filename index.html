@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sonsuza Dek - Talha & Aişe</title>
+    <style>
+        :root {
+            --bg-color: #ffc1d6; /* Arka plan pembe */
+            --text-color: #d81b60; /* Yazı rengi */
+            --msg-bg-color: #ffffff; /* Mesaj kutusu rengi */
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: var(--bg-color);
+            font-family: 'Times New Roman', Times, serif; /* Daha şık bir yazı tipi */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Arka Plan Atmosferi */
+        .stage {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle, #ffdee9 0%, #ffc1d6 100%);
+        }
+
+        /* Mesaj Kutusu */
+        .message-box {
+            position: absolute;
+            top: 10%;
+            width: 80%;
+            max-width: 600px;
+            background: var(--msg-bg-color);
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(216, 27, 96, 0.2);
+            color: var(--text-color);
+            font-size: 1.25rem;
+            font-weight: bold;
+            opacity: 0; /* Başlangıçta görünmez */
+            transform: translateY(-20px);
+            transition: all 1s ease;
+            z-index: 10;
+        }
+
+        /* Tıklama İpucu */
+        .click-hint {
+            position: absolute;
+            left: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--text-color);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            opacity: 0; /* Başlangıçta görünmez */
+            transition: all 0.5s ease;
+            z-index: 11;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Gelin ve Damat Konteynırı */
+        .couple-container {
+            position: relative;
+            width: 400px;
+            height: 500px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 5;
+        }
+
+        .couple {
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s ease-in-out;
+            animation: dance 3s infinite ease-in-out;
+            transform-origin: center bottom;
+        }
+
+        @keyframes dance {
+            0%, 100% { transform: rotate(-1.5deg) translateY(0); }
+            50% { transform: rotate(1.5deg) translateY(-10px); }
+        }
+
+        /* Gelin ve Damat Çizimi (SVG) */
+        .couple-svg {
+            width: 100%;
+            height: 100%;
+            viewBox: "0 0 400 500";
+        }
+
+        /* Gelinlik ve Damatlık Detayları */
+        .bride-dress { fill: #ffffff; stroke: #d1d1d1; stroke-width: 0.5; }
+        .groom-suit { fill: #1a1a1a; }
+        .hair { fill: #4a2c2a; } /* Saç rengi */
+        .skin { fill: #f9d8c4; } /* Yüz hatları belli olmayacak şekilde düz ten rengi */
+        .crown { fill: #f1c40f; } /* Taç detayı */
+
+        /* Öpüşme Animasyonu ve Kalpler */
+        .kissing .couple {
+            animation: none;
+            transform: scale(1.1) rotate(0deg);
+        }
+
+        /* Öpüşme Anı İçin Pozisyon Değişimi */
+        #bride-figure, #groom-figure {
+            transition: transform 0.6s ease-in-out;
+        }
+
+        .kissing #bride-figure {
+            transform: translateX(35px) rotate(8deg);
+        }
+
+        .kissing #groom-figure {
+            transform: translateX(-35px) rotate(-8deg);
+        }
+
+        /* Kalp Yağmuru */
+        .hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            top: 0; left: 0;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: #ff4081; /* Kalp rengi */
+            opacity: 0;
+            animation: heartfall 3s linear infinite;
+        }
+
+        @keyframes heartfall {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Görünürlük Sınıfları */
+        .show { opacity: 1; transform: translateY(0); }
+        .show-hint { opacity: 1; transform: translateY(-50%) translateX(0); }
+    </style>
+</head>
+<body>
+
+    <div class="stage">
+        <div id="main-msg" class="message-box">
+            "Belki seninle ikimiz gelin ve damat olacağız kim bilir... İYİ Kİ hayatımdasın Talha. Aişe seni çok seviyor. Hayatımın, dünyamın bir parçasısın yakışıklım."
+        </div>
+
+        <div id="click-msg" class="click-hint">1 kere tıkla</div>
+
+        <div class="couple-container" onclick="startKissing()">
+            <div class="couple">
+                <svg class="couple-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+                    <g id="groom-figure">
+                        <ellipse class="hair" cx="130" cy="110" rx="25" ry="30"/>
+                        <ellipse class="hair" cx="130" cy="100" rx="10" ry="10"/> <ellipse class="skin" cx="130" cy="125" rx="20" ry="25"/>
+                        <path class="groom-suit" d="M110 160 C 90 180, 90 350, 110 450 L 150 450 C 170 350, 170 180, 150 160 Z"/>
+                        <path fill="#ffffff" d="M125 160 L 135 160 L 135 190 L 125 190 Z"/>
+                        <path fill="#000000" d="M128 165 L 132 165 L 130 185 Z"/>
+                    </g>
+
+                    <g id="bride-figure">
+                        <ellipse class="hair" cx="260" cy="105" rx="30" ry="35"/>
+                        <ellipse class="hair" cx="260" cy="90" rx="15" ry="15"/> <path class="crown" d="M250 85 L 260 70 L 270 85 Z"/> <ellipse class="skin" cx="260" cy="125" rx="20" ry="25"/>
+                        <path class="bride-dress" d="M240 160 C 220 190, 180 350, 210 480 L 310 480 C 340 350, 300 190, 280 160 Z"/>
+                        <path class="bride-dress" d="M245 180 Q 260 170 275 180" stroke-width="2" fill="none"/>
+                        <path class="bride-dress" d="M235 220 Q 260 200 285 220" stroke-width="2" fill="none"/>
+                    </g>
+                </svg>
+            </div>
+            <div class="hearts" id="hearts-container"></div>
+        </div>
+    </div>
+
+    <script>
+        // Sayfa yüklendiğinde mesajı göster
+        window.onload = () => {
+            setTimeout(() => {
+                document.getElementById('main-msg').classList.add('show');
+            }, 500);
+
+            // 3 saniye sonra tıklama ipucunu göster
+            setTimeout(() => {
+                document.getElementById('click-msg').classList.add('show-hint');
+            }, 3500);
+        };
+
+        let kissingStarted = false;
+
+        function startKissing() {
+            if (kissingStarted) return; // Zaten öpüşüyorlarsa tekrar tıklanmasın
+            kissingStarted = true;
+
+            const container = document.querySelector('.couple-container');
+            container.classList.add('kissing');
+            document.getElementById('click-msg').style.opacity = '0';
+            
+            // Sonsuz kalp yağmuru başlat
+            setInterval(createHeart, 150);
+        }
+
+        function createHeart() {
+            const container = document.getElementById('hearts-container');
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️'; /* */
+            
+            // Rastgele pozisyon ve hız
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            
+            container.appendChild(heart);
+
+            // Belleği temizlemek için eski kalpleri sil
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
